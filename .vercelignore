@@ -1,0 +1,8 @@
+.env*
+.git/
+.github/
+.vercel/
+node_modules/
+recomeco/node_modules/
+recomeco/dist/
+docs/recomeco-extension.zip

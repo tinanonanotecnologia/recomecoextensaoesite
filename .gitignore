@@ -1,0 +1,6 @@
+recomeco/dist/
+node_modules/
+.vercel/
+.env*
+directory-data.json*
+docs/recomeco-extension.zip

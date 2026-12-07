@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Recomeço",
+  "version": "0.1.0",
+  "description": "Painel Recomeço de acompanhamento pessoal e apoio.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Abrir ou fechar Recomeço",
+    "default_icon": { "192": "icone-192.png" }
+  },
+  "icons": { "192": "icone-192.png", "512": "icone-512.png" },
+  "web_accessible_resources": [
+    { "resources": ["index.html", "arte/icones-3d/*.png", "arte/medalha-*-3d.png"], "matches": ["*://*.facebook.com/*"] }
+  ]
+}

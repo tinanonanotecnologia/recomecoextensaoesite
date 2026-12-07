@@ -1,0 +1,12 @@
+{
+  "name": "recomeco-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix recomeco ci && node scripts/site-build.mjs && node scripts/site-package.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "fflate": "^0.8.4"
+  }
+}
