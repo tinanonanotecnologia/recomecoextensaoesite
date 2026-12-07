@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { cleanDuration } from './model'
+import { cleanDuration } from './cleanTiming.js'
 
 const units = [
   ['anos', 'anos'], ['meses', 'meses'], ['dias', 'dias'],

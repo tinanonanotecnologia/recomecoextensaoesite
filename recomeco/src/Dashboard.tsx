@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import { Diary, longest } from './Personal'
 import { Support } from './Support'
+import { CleanTunnelCard } from './CleanTunnelCard'
 import type { SaveData } from './Personal'
-import { categories, formatDate, inCategory, milestones, money, normalize, recordBucket, recordedQuantity, streak } from './model'
+import { categories, cleanSince, formatDate, inCategory, milestones, money, normalize, recordBucket, recordedQuantity, streak } from './model'
 import { reflections } from './reflections'
 import type { Category, Data, Entry, Substance } from './model'
 import { admissionCategories, clinicTypes, regions, states } from './community'
@@ -199,6 +200,7 @@ export function Dashboard({ data, community, today, save, saveRecord, saveCommun
           <span className="dashboard-toys" aria-hidden="true"><span /><span /></span>
           <h1>Olá, Guerreiro!</h1><p>Cada dia limpo é uma nova vitória!</p>
         </div>
+        <CleanTunnelCard since={cleanSince(data)} saveStart={(since) => save({ ...data, cleanClock: { since, definedAt: Date.now() } }, 'Tempo limpo atualizado.')} />
         <h2>Meus dias limpos</h2>
         <div className="dashboard-counters">{counters.map(({ item, track }) => {
           return <a className="dashboard-tile" key={item.id} href={track ? `#uso/${encodeURIComponent(item.id)}` : item.id === 'outras' ? '#registrar/nova/outras' : `#registrar/${item.id}`}>

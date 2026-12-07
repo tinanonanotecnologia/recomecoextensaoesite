@@ -16,9 +16,9 @@ export const categories = [
 export type Category = typeof categories[number]['id']
 export type Substance = { id: string; name: string; category: Category; aliases?: string; icon?: string }
 export type Track = { substance: Substance; start: string; dailyCost: number }
-export type Entry = { substanceId: string; date: string; used: boolean; usedAt?: number; quantity?: number; unit?: string; observation?: string }
+export type Entry = { substanceId: string; date: string; used: boolean; usedAt?: number; reportedAt?: number; quantity?: number; unit?: string; observation?: string }
 export type Note = { date: string; mood: string; trigger: string; text: string }
-export type Data = { tracks: Track[]; entries: Entry[]; notes: Note[]; favorites: string[] }
+export type Data = { tracks: Track[]; entries: Entry[]; notes: Note[]; favorites: string[]; cleanClock?: { since: number; definedAt: number } }
 
 export const catalog: Substance[] = [
   { id: 'alcool', name: 'Álcool', category: 'bebidas', aliases: 'bebida alcoólica etanol' },
@@ -80,31 +80,14 @@ export function formatDate(date: string) {
   return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium' }).format(new Date(`${date}T12:00:00`))
 }
 
-export function cleanSince({ tracks, entries }: Data): number | undefined {
-  const start = tracks.map((track) => Date.parse(`${track.start}T00:00:00`)).filter(Number.isFinite).sort((a, b) => a - b)[0]
+export function cleanSince({ tracks, entries, cleanClock }: Data): number | undefined {
+  const start = cleanClock?.since ?? tracks.map((track) => Date.parse(`${track.start}T00:00:00`)).filter(Number.isFinite).sort((a, b) => a - b)[0]
   if (start === undefined) return undefined
   return entries.reduce((latest, entry) => {
-    if (!entry.used) return latest
+    if (!entry.used || (cleanClock && (entry.reportedAt ?? 0) < cleanClock.definedAt)) return latest
     const time = entry.usedAt ?? Date.parse(`${entry.date}T00:00:00`)
     return Number.isFinite(time) ? Math.max(latest, time) : latest
   }, start)
-}
-
-export function cleanDuration(since: number, now: number) {
-  const start = new Date(since)
-  const end = new Date(Math.max(since, now))
-  const monthsBetween = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth()
-  const monthAnchor = (months: number) => {
-    const anchor = new Date(start)
-    anchor.setMonth(start.getMonth() + months, 1)
-    const lastDay = new Date(anchor.getFullYear(), anchor.getMonth() + 1, 0).getDate()
-    anchor.setDate(Math.min(start.getDate(), lastDay))
-    return anchor.getTime()
-  }
-  const totalMonths = monthAnchor(monthsBetween) > end.getTime() ? monthsBetween - 1 : monthsBetween
-  const seconds = Math.floor((end.getTime() - monthAnchor(totalMonths)) / 1000)
-  return [Math.floor(totalMonths / 12), totalMonths % 12, Math.floor(seconds / 86400),
-    Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60]
 }
 
 export const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })

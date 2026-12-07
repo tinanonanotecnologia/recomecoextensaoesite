@@ -103,6 +103,9 @@ body { font-family: inherit; }
   container-type: size;
   pointer-events: none;
 }
+.dashboard-clean-tunnel {
+  --recomeco-tunnel-image: url('/arte/tunel-tempo-limpo.png');
+}
 .dashboard-sunlight::before {
   content: '';
   position: absolute;

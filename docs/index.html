@@ -10,6 +10,7 @@
   <title>Recomeço | Um dia de cada vez</title>
   <link rel="icon" href="./assets/marca.png">
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./assets/tunnel/cleanTunnel.js"></script>
 </head>
 <body>
   <a class="skip" href="#inicio">Ir para o conteúdo</a>
@@ -34,8 +35,12 @@
       </div>
     </section>
     <div class="shell content" id="recursos">
+      <section class="site-clean-tunnel" id="contador" aria-label="Contador de tempo limpo">
+        <recomeco-clean-tunnel standalone></recomeco-clean-tunnel>
+        <p>O contador do site é salvo neste navegador. Na extensão, a contagem também acompanha os registros de uso.</p>
+      </section>
       <nav class="resources" aria-label="Recursos do Recomeço">
-        <a class="tile" href="#tempo-limpo"><img src="./assets/historico.png" alt="" width="104" height="104"><strong>Tempo limpo</strong></a>
+        <a class="tile" href="#contador"><img src="./assets/historico.png" alt="" width="104" height="104"><strong>Tempo limpo</strong></a>
         <a class="tile" href="#diario"><img src="./assets/diario.png" alt="" width="104" height="104"><strong>Meu diário</strong></a>
         <a class="tile" href="#grupos"><img src="./assets/grupos.png" alt="" width="104" height="104"><strong>Grupos de apoio</strong></a>
         <a class="tile" href="#profissionais"><img src="./assets/profissionais.png" alt="" width="104" height="104"><strong>Profissionais</strong></a>
@@ -69,8 +74,8 @@
             <a class="card-capture" href="./assets/cards/conquistas.png"><img src="./assets/cards/conquistas.png" width="354" height="435" loading="lazy" alt="Ampliar o card Minhas conquistas com medalhas, economia e próxima meta"></a>
           </article>
           <article id="tempo-limpo">
-            <h3>Contador de tempo limpo</h3><p>Na barra superior, mostra anos, meses, dias, horas, minutos e segundos desde o início do acompanhamento ou o último uso registrado.</p>
-            <a class="card-capture" href="./assets/cards/tempo-limpo.png"><img src="./assets/cards/tempo-limpo.png" width="265" height="56" loading="lazy" alt="Ampliar o contador de tempo limpo da barra da extensão"></a>
+            <h3>Contador de tempo limpo</h3><p>O túnel fica abaixo de “Olá, Guerreiro!”. Clique nos dias ou no balão para informar seu tempo inicial. O contador atualiza os segundos em tempo real.</p>
+            <a class="card-capture" href="./assets/cards/tempo-limpo.png"><img src="./assets/cards/tempo-limpo.png" width="492" height="340" loading="lazy" alt="Ampliar o túnel do tempo limpo e seu balão de edição na extensão"></a>
           </article>
           <article id="apoio">
             <h3>Apoio e acolhimento</h3><p>Ao passar o mouse sobre Apoio, o card completo abre com serviços de acolhimento, botões de ligação e links de atendimento.</p>

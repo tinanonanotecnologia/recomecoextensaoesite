@@ -4,3 +4,4 @@ node_modules/
 .env*
 directory-data.json*
 docs/recomeco-extension.zip
+docs/assets/tunnel/

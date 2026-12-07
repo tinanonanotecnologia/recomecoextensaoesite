@@ -316,6 +316,7 @@ export default function App() {
         entries: next.entries === data.entries ? current.entries : next.entries,
         notes: next.notes === data.notes ? current.notes : next.notes,
         favorites: next.favorites === data.favorites ? current.favorites : next.favorites,
+        cleanClock: next.cleanClock === data.cleanClock ? current.cleanClock : next.cleanClock,
       }
       persist(updated); setData(updated); setNotice(message); return true
     }
@@ -329,8 +330,10 @@ export default function App() {
         ? latest.tracks : [...latest.tracks, { substance, start: entry.date, dailyCost: 0 }]
       const matches = (item: Entry) => item.substanceId === entry.substanceId && item.date === entry.date
       const previous = latest.entries.find(matches)
-      const usedAt = entry.used ? previous?.usedAt ?? (!previous?.used && entry.date === dateKey() ? Date.now() : undefined) : undefined
-      const updated = { ...latest, tracks, entries: [...latest.entries.filter((item) => !matches(item)), { ...entry, usedAt }] }
+      const now = Date.now()
+      const usedAt = entry.used ? previous?.usedAt ?? (!previous?.used && entry.date === dateKey() ? now : undefined) : undefined
+      const reportedAt = entry.used ? previous?.used ? previous.reportedAt : now : undefined
+      const updated = { ...latest, tracks, entries: [...latest.entries.filter((item) => !matches(item)), { ...entry, usedAt, reportedAt }] }
       persist(updated)
       setData(updated)
       setNotice('Registro salvo.')

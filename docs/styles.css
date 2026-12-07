@@ -50,6 +50,8 @@ a:focus-visible { outline: 3px solid #b05a14; outline-offset: 4px; }
 .mascots span { width: 55%; aspect-ratio: 1; background: url('./assets/bonequinhos-recomeco.png') left top / 200% 200% no-repeat; filter: drop-shadow(3px 9px 5px #24450056); }
 .mascots span + span { background-position-x: right; margin-left: -9%; }
 .content { padding-block: 22px 38px; }
+.site-clean-tunnel { --recomeco-tunnel-image: url('./assets/tunnel/tunel-tempo-limpo.png'); max-width: 850px; margin: 0 auto 24px; }
+.site-clean-tunnel p { margin-top: 8px; font-size: .9rem; text-align: center; }
 .resources, .highlights, .details { display: grid; gap: 14px; }
 .resources { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .highlights, .details { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
