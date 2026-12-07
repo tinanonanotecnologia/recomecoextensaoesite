@@ -56,6 +56,7 @@ a:focus-visible { outline: 3px solid #b05a14; outline-offset: 4px; }
 .tile, .details article { background: linear-gradient(145deg, #fffdf4, var(--cream)); border: 1px solid #fffaf0; border-radius: 22px; box-shadow: var(--shadow); }
 .tile { display: flex; align-items: center; gap: 12px; padding: 14px; min-height: 112px; font-size: clamp(18px, 2.2vw, 32px); line-height: 1.04; text-decoration: none; }
 .tile strong { font-weight: 900; }
+.resources .tile { font-size: clamp(17px, 1.9vw, 29px); }
 .tile img { width: clamp(42px, 6.8vw, 104px); height: auto; flex: none; }
 .tile:hover { outline: 2px solid #659342; outline-offset: -2px; }
 .lavender, .details .lavender { background: linear-gradient(135deg, #f7eaff, #e6d4f3); }
